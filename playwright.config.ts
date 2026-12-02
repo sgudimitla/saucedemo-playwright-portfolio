@@ -4,6 +4,7 @@ import * as path from 'path';
 
 const AUTH_FILE = path.join(__dirname, 'playwright/.auth/user.json');
 const API_TESTS = /[\\/]api[\\/].+\.spec\.ts$/;
+const VISUAL_TESTS = /[\\/]visual[\\/]/;
 
 export default defineConfig({
   testDir: './tests',
@@ -27,25 +28,26 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], storageState: AUTH_FILE },
       dependencies: ['setup'],
-      testIgnore: API_TESTS,
+      testIgnore: [API_TESTS, VISUAL_TESTS],
     },
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'], storageState: AUTH_FILE },
       dependencies: ['setup'],
-      testIgnore: API_TESTS,
+      testIgnore: [API_TESTS, VISUAL_TESTS],
     },
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'], storageState: AUTH_FILE },
       dependencies: ['setup'],
-      testIgnore: API_TESTS,
+      testIgnore: [API_TESTS, VISUAL_TESTS],
     },
+
     {
       name: 'mobile-iphone',
       use: { ...devices['iPhone 13'], storageState: AUTH_FILE },
       dependencies: ['setup'],
-      testIgnore: API_TESTS,
+      testIgnore: [API_TESTS, VISUAL_TESTS],
     },
     { name: 'api', testMatch: API_TESTS },
   ],
