@@ -27,3 +27,8 @@ jobs:
           git add tests/visual
           git commit -m "Update Linux visual baselines" || echo "No snapshot changes"
           git push
+
+      - name: List tests the runner sees
+        run: npx playwright test --list --project=chromium
+        env:
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
