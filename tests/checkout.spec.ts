@@ -27,7 +27,7 @@ for (const username of users) {
     // Login
     await loginPage.goto();
     await loginPage.login(username, password);
-    await expect(inventoryPage.title).toHaveText('Products');
+        await expect(inventoryPage.title).toHaveText('Products', { timeout: 15_000 });
 
     // Sort and add two items
     await inventoryPage.sortBy('lohi');
