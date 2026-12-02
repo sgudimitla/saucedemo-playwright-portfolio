@@ -4,7 +4,7 @@ import * as path from 'path';
 
 const password = process.env.SAUCE_PASSWORD;
 if (!password) {
-  throw new Error('SAUCE_PASSWORD is not set. Copy .env.example to .env and fill it in.');
+  throw new Error('SAUCE_PASSWORD is not set yet. Copy .env.example to .env and fill it in.');
 }
 
 const users: string[] = JSON.parse(
