@@ -17,10 +17,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: List tests the runner sees
-        run: npx playwright test --list --project=chromium
-        env:
-          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
       - run: npx playwright test --project=chromium --grep "Visual regression" --update-snapshots
         env:
           SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
