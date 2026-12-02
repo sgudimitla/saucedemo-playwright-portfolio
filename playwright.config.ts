@@ -12,7 +12,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : undefined,
-    reporter: process.env.CI
+  reporter: process.env.CI
     ? [['blob'], ['list']]
     : [['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'test-results/junit.xml' }]],
   use: {
@@ -28,7 +28,7 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], storageState: AUTH_FILE },
       dependencies: ['setup'],
-      testIgnore: [API_TESTS, VISUAL_TESTS],
+      testIgnore: API_TESTS,
     },
     {
       name: 'firefox',
@@ -42,7 +42,6 @@ export default defineConfig({
       dependencies: ['setup'],
       testIgnore: [API_TESTS, VISUAL_TESTS],
     },
-
     {
       name: 'mobile-iphone',
       use: { ...devices['iPhone 13'], storageState: AUTH_FILE },
